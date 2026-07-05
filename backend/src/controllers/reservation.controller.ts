@@ -271,7 +271,7 @@ export const updateReservation = async (req: AuthRequest, res: Response): Promis
       );
 
     if (isReallocating) {
-      const table = await allocateTable(targetDate, targetSlot, targetGuests, id);
+      const table = await allocateTable(targetDate, targetSlot, targetGuests, id as string);
       if (!table) {
         res.status(409).json({
           message: 'Cannot update reservation: No table with sufficient capacity is available for the new date/time.'
